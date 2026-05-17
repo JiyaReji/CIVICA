@@ -141,7 +141,9 @@ Civica Platform
 
 ## 👥 Contributors
 
-[Your Contributors Here]
+- Aiswarya Reghunath
+- Gouripriya P S
+- Jiya Reji
 
 ---
 
