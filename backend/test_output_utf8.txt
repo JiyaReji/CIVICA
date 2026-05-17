@@ -1,0 +1,109 @@
+﻿python.exe : f:\Civica (1) - 
+Copy\Civica\backend\app\servi
+ces\gemini_service.py:1: 
+FutureWarning: 
+At line:1 char:1
++ & "f:\Civica (1) - Copy\Civ
+ica\backend\venv\Scripts\pyth
+on.exe" "f:\C ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (f:\Civi  
+  ca (1) -...FutureWarning   
+ : :String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+
+All support for the 
+`google.generativeai` 
+package has ended. It will 
+no longer be receiving 
+updates or bug fixes. Please 
+switch to the `google.genai` 
+package as soon as possible.
+See README for more details:
+
+https://github.com/google-gem
+ini/deprecated-generative-ai-
+python/blob/main/README.md
+
+  import google.generativeai 
+as genai
+2026-03-09 14:58:53,594 - 
+app.main - INFO - 
+Initializing database...
+2026-03-09 14:58:53,597 - 
+app.main - INFO - Database 
+initialized successfully
+2026-03-09 14:58:54,545 - 
+httpx - INFO - HTTP Request: 
+POST http://testserver/api/au
+thority/login "HTTP/1.1 400 
+Bad Request"
+Traceback (most recent call 
+last):
+  File "f:\Civica (1) - Copy\
+Civica\backend\test_departmen
+ts.py", line 133, in <module>
+    
+test_department_filtering()
+    
+~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "f:\Civica (1) - Copy\
+Civica\backend\test_departmen
+ts.py", line 98, in 
+test_department_filtering
+    assert 
+login_res.status_code == 200
+           
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+DEBUG: Starting create_post function
+Total issues in DB: 37
+ - ID: 1, Title: Reported Water Leak, Auth: authority@gov.in, Status: Pending
+ - ID: 2, Title: Reported Pothole, Auth: authority@gov.in, Status: Pending
+ - ID: 3, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 4, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 5, Title: Reported Traffic Issue, Auth: pwd@gov.in, Status: Pending
+ - ID: 6, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 7, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 8, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 9, Title: Reported Waste Management, Auth: sanitation@gov.in, Status: Pending
+ - ID: 10, Title: Reported Water Supply Issue, Auth: waterboard@gov.in, Status: Pending
+ - ID: 11, Title: Reported Pothole, Auth: pwd@gov.in, Status: Pending
+ - ID: 12, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 13, Title: Reported Garbage Accumulation, Auth: jiya22ra131@vjcet.org, Status: Pending
+ - ID: 14, Title: Reported Pothole, Auth: jiya22ra131@vjcet.org, Status: Pending
+ - ID: 15, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 16, Title: Reported Pothole, Auth: pwd@gov.in, Status: Pending
+ - ID: 17, Title: Reported Waste Management, Auth: sanitation@gov.in, Status: Pending
+ - ID: 18, Title: Reported Garbage Accumulation, Auth: jiya22ra131@vjcet.org, Status: Pending
+ - ID: 19, Title: Reported Waste Management, Auth: sanitation@gov.in, Status: Pending
+ - ID: 20, Title: Reported Waste Management, Auth: sanitation@gov.in, Status: Pending
+ - ID: 21, Title: Reported Waste Management, Auth: sanitation@gov.in, Status: Pending
+ - ID: 22, Title: Reported Waste Management, Auth: sanitation@gov.in, Status: Pending
+ - ID: 23, Title: Reported Waste Management, Auth: sanitation@gov.in, Status: Pending
+ - ID: 24, Title: Reported Waste Management, Auth: sanitation@gov.in, Status: Pending
+ - ID: 25, Title: Reported Road Accident, Auth: jiya22ra131@vjcet.org, Status: Pending
+ - ID: 26, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 27, Title: Reported General Complaint, Auth: authority@gov.in, Status: Pending
+ - ID: 28, Title: Reported Pothole, Auth: pwd@gov.in, Status: Pending
+ - ID: 29, Title: Big Pothole, Auth: pwd@gov.in, Status: Pending
+ - ID: 30, Title: Water Leak, Auth: waterboard@gov.in, Status: Pending
+ - ID: 31, Title: Garbage Pileup, Auth: sanitation@gov.in, Status: Resolved
+ - ID: 32, Title: Big Pothole, Auth: pwd@gov.in, Status: Pending
+ - ID: 33, Title: Water Leak, Auth: waterboard@gov.in, Status: Pending
+ - ID: 34, Title: Garbage Pileup, Auth: sanitation@gov.in, Status: Resolved
+ - ID: 35, Title: Big Pothole, Auth: pwd@gov.in, Status: Pending
+ - ID: 36, Title: Water Leak, Auth: waterboard@gov.in, Status: Pending
+ - ID: 37, Title: Garbage Pileup, Auth: sanitation@gov.in, Status: Resolved
+Test data setup complete.
+
+--- Testing Department Filtering ---
+
+Logging in as PWD...
+Test failed: 

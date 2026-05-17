@@ -1,0 +1,13 @@
+Complaint_ID,Complaint_Text,Urgency,Confidence,Status
+91899e5e-aedb-4ba3-9623-76c361321e57,Water is leaking continuously from a pipe near Thodupuzha.,URGENT ⚠️,1.0,Pending
+fcdac44f-3d08-4086-b4d8-46125f04d27a,This is to formally report an incident involving gas leakage. The incident has been reported at vazhakulam shop. The matter poses a potential risk to public safety and requires immediate inspection and necessary corrective action by the concerned authority.,HIGH,Pending
+bf2e6010-76ce-4fa1-b8e7-7c75755de3f3,This is to formally report an incident involving water leakage. The incident has been reported at Vazhakulam& C:/Users/AISWARYA/AppData/Local/Programs/Python/Python313/python.exe c:/Users/AISWARYA/nlp_module/ai_test.py. The matter poses a potential risk to public safety and requires immediate inspection and appropriate corrective action by the concerned authority.,HIGH,Pending
+a6ec3171-49fa-4a39-afb1-af12e87ca9fe,There is a civic issue reported in Vazhakulam. The problem described is: Water leakage. Immediate action is requested from the concerned authorities.,HIGH,Pending
+6d7f3dd2-9a65-43ac-9444-2c75f8911d12,There is a civic issue reported. The problem described is: So i am going to take the water from the bus stand.. Immediate action is requested from the concerned authorities.,NORMAL,Pending
+b861021b-450b-46f7-901e-f79efac9054d,A public issue has been reported: Water leakage. The issue is observed at Vazhakulam Bus stand. Kindly arrange immediate inspection and necessary action.,HIGH,Pending
+3da2aa53-df3d-4d1a-953c-cbd93151504e,A public issue has been reported: There is a gas leak near the school. The issue is observed at vazhakulam. Kindly arrange immediate inspection and necessary action.,HIGH,Pending
+cd77194c-e42d-480c-b93a-91818d28c2eb,A public issue has been reported: There is a gas leak near the school. Kindly arrange immediate inspection and necessary action.,HIGH,Pending
+7e9f0b44-1afa-4647-a5a3-7eda6c9604e6,A public issue has been reported: There is a gas leak near the school. Kindly arrange immediate inspection and necessary action.,HIGH,Pending
+65d33a4b-035d-4ce3-bc90-b659a5b818d2,A public issue has been reported: Water leakage in the bus stand. Kindly arrange immediate inspection and necessary action.,HIGH,Pending
+50469c92-1eb1-43ca-8faa-c94978c54f90,A public issue has been reported: Water leakage in thodupuzha bus stand.. The issue is observed at Thodupuzha bus stand. Kindly arrange immediate inspection and necessary action.,HIGH,Pending
+de9aa759-b3df-47d9-8494-e5fbb234eedd,A public issue has been reported: Water leakage in thodupuzha bus stand.. The issue is observed at Thodupuzha bus stand. Kindly arrange immediate inspection and necessary action.,HIGH,Pending

@@ -1,0 +1,11 @@
+torch
+transformers
+pillow
+openai-whisper
+librosa
+soundfile
+fastapi
+uvicorn[standard]
+python-multipart
+ultralytics
+opencv-python

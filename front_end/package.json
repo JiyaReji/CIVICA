@@ -1,0 +1,44 @@
+{
+  "name": "civica-frontend",
+  "description": "Professional Civic Issue Reporting Platform - Frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Civica Development Team",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .js,.jsx",
+    "lint:fix": "eslint . --ext .js,.jsx --fix",
+    "type-check": "echo 'Type checking with JSDoc'",
+    "test": "echo 'Add test suite here'",
+    "start": "vite preview --host 0.0.0.0",
+    "prod:build": "NODE_ENV=production vite build"
+  },
+  "dependencies": {
+    "@react-google-maps/api": "^2.19.3",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.563.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.13.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "vite": "^7.2.4"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

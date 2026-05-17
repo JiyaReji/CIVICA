@@ -1,0 +1,22 @@
+﻿Testing Issue Description Refinement...
+
+--- Scenario: Full info (Text + Location) ---
+Input Text: There is a big pothole here
+Input Location: Vazhakulam, Ernakulam
+Error in NLP analysis: name 'gemini' is not defined
+Refined Text: There is a big pothole here
+Error testing scenario: 'charmap' codec can't encode character '\u274c' in position 0: character maps to <undefined>
+
+--- Scenario: Missing location in prompt (Fail-safe check) ---
+Input Text: Overflowing garbage bin near the bus stand
+Input Location: Aluva, Kerala
+Error in NLP analysis: name 'gemini' is not defined
+Refined Text: Overflowing garbage bin near the bus stand
+Error testing scenario: 'charmap' codec can't encode character '\u274c' in position 0: character maps to <undefined>
+
+--- Scenario: Unknown location ---
+Input Text: Broken streetlight in front of my house
+Input Location: Unknown Location
+Error in NLP analysis: name 'gemini' is not defined
+Refined Text: Broken streetlight in front of my house
+Error testing scenario: 'charmap' codec can't encode characters in position 0-1: character maps to <undefined>

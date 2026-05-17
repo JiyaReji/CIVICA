@@ -1,0 +1,40 @@
+FATAL ERROR in create_post at 2026-03-11 10:48:10.948253:
+[WinError 32] The process cannot access the file because it is being used by another process: 'F:\\Civica (1) - Copy\\Civica\\backend\\uploads\\741517c8-679a-42d1-b02b-3a08ae8e9e25.jpeg'
+Traceback (most recent call last):
+  File "F:\Civica (1) - Copy\Civica\backend\app\routers\posts.py", line 461, in create_post
+    os.remove(file_path_str)
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'F:\\Civica (1) - Copy\\Civica\\backend\\uploads\\741517c8-679a-42d1-b02b-3a08ae8e9e25.jpeg'
+
+FATAL ERROR in create_post at 2026-03-23 01:29:37.233704:
+name 'user' is not defined
+Traceback (most recent call last):
+  File "F:\Civica (1) - Copy\Civica\backend\app\routers\posts.py", line 610, in create_post
+    reporter_id=user.id,
+                ^^^^
+NameError: name 'user' is not defined. Did you mean: 'super'?
+
+FATAL ERROR in create_post at 2026-03-23 01:31:00.587877:
+name 'user' is not defined
+Traceback (most recent call last):
+  File "F:\Civica (1) - Copy\Civica\backend\app\routers\posts.py", line 610, in create_post
+    reporter_id=user.id,
+                ^^^^
+NameError: name 'user' is not defined. Did you mean: 'super'?
+
+FATAL ERROR in create_post at 2026-03-23 12:26:31.715268:
+[WinError 32] The process cannot access the file because it is being used by another process: 'f:\\Civica (1) - Copy\\Civica\\backend\\uploads\\69ab0dca-5de4-40c7-9a6f-1c282c6d032c.jpg'
+Traceback (most recent call last):
+  File "f:\Civica (1) - Copy\Civica\backend\app\routers\posts.py", line 435, in create_post
+    os.remove(file_path_str)
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'f:\\Civica (1) - Copy\\Civica\\backend\\uploads\\69ab0dca-5de4-40c7-9a6f-1c282c6d032c.jpg'
+
+FATAL ERROR in create_post at 2026-03-23 12:27:10.431598:
+[WinError 32] The process cannot access the file because it is being used by another process: 'f:\\Civica (1) - Copy\\Civica\\backend\\uploads\\a9774851-0058-49cd-86c4-3a4774040c2b.png'
+Traceback (most recent call last):
+  File "f:\Civica (1) - Copy\Civica\backend\app\routers\posts.py", line 435, in create_post
+    os.remove(file_path_str)
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'f:\\Civica (1) - Copy\\Civica\\backend\\uploads\\a9774851-0058-49cd-86c4-3a4774040c2b.png'
+

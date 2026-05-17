@@ -1,0 +1,14 @@
+Complaint_ID,Complaint_Text,Urgency,Confidence,Status
+03b31dc0-ea39-4b04-9820-cce2ccaae786,"A deep pothole has formed on Vazhakulam, making it dangerous for commuters.",URGENT ⚠️,1.0,Pending
+b5e64cd1-4328-4a34-9e16-d68bc08d7ff4,There is an issue related to & c:/users/aiswarya/appdata/local/programs/python/python313/python.exe c:/users/aiswarya/nlp_module/ai_test.py at & C:/Users/Aiswarya/Appdata/Local/Programs/Python/Python313/Python.Exe C:/Users/Aiswarya/Nlp_Module/Ai_Test.Py that needs to be addressed.,Normal,0.57,Pending
+4fe841cd-def6-4503-8abd-7ac4763f78dd,"A deep pothole has formed on Vazhakulam, making it dangerous for commuters.",URGENT ⚠️,1.0,Pending
+cfe3cbfb-10c4-4823-b96e-a7e0500291bf,2025-12-12 21:59:15,There is a large pothole on Vazhakulam Main Road that is causing trouble for vehicles.,High,True,Pending
+cd588511-0a82-4f0c-a9c4-d61e3194cc9e,2025-12-12 22:11:21,There is an issue related to [error] audio file not found: sample audio at Kochi Main Road that needs to be addressed.,Low,False,Pending
+4bbdd786-bb6a-40e6-b1df-fed18fe89038,2025-12-12 22:21:30,There is an issue related to [error] audio file not found: c:\users\aiswarya\nlp_module\audio.wav at & C:/Users/Aiswarya/Appdata/Local/Programs/Python/Python313/Python.Exe C:/Users/Aiswarya/Nlp_Module/Ai_Test.Py that needs to be addressed.,Low,False,Pending
+aed04267-659e-4981-9cd1-6237c8721110,There is an issue related to fast math at Vazhakulam that needs to be addressed.,URGENT,Pending
+00e2fef2-1b06-4a85-b676-1458034ffd08,There is an issue related to there is a scholarships for dairy soda ji aa in which it has all the various glasses.. at Vazhakulam that needs to be addressed.,Normal,Pending
+63f6d131-68d7-497c-accc-ab75c7aa94d8,This is to formally report an incident involving remove the bottom line when packing each piece. The incident has been reported at kochi MG Road. The matter poses a potential risk to public safety and requires immediate inspection and appropriate corrective action by the concerned authority.,NORMAL,Pending
+134b59e6-bbfa-4eb6-834d-8c5c4245d71a,This is to formally report an incident involving pothole. The incident has been reported at kochi MG Road. The matter poses a potential risk to public safety and requires immediate inspection and appropriate corrective action by the concerned authority.,NORMAL,Pending
+3a14ec52-b907-404d-8c51-cc5bf6f7ea9b,A public issue has been reported: Water leakage. The issue is observed at Vazhakulam main road. Kindly arrange immediate inspection and necessary action.,HIGH,Pending
+831c798e-e3b2-441f-b2c0-bbdc18951edd,A public issue has been reported: Pothole. The issue is observed at Vazhakulam Main road. Kindly arrange immediate inspection and necessary action.,NORMAL,Pending
+c595d019-25f7-4911-b527-cd75e3745efa,A public issue has been reported: Pothole. The issue is observed at vazhakulam main road. Kindly arrange immediate inspection and necessary action.,NORMAL,Pending

@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Civica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #1a73e8;
+            --dark-blue: #0d47a1;
+            --light-blue: #e8f0fe;
+            --accent-blue: #4285f4;
+            --text-dark: #202124;
+            --text-light: #5f6368;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-medium: #f1f3f4;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --success-green: #34a853;
+            --warning-orange: #fbbc05;
+            --error-red: #ea4335;
+        }
+
+        body {
+            background-color: var(--gray-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Main Content Layout */
+        .dashboard {
+            display: flex;
+            gap: 30px;
+            padding: 30px 0;
+        }
+
+        /* Left Sidebar - Create Post */
+        .sidebar {
+            flex: 0 0 350px;
+        }
+
+        .create-post-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .create-post-card h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .post-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .post-type-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--gray-medium);
+            border-radius: 10px;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .post-type-btn.active {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .post-type-btn i {
+            font-size: 20px;
+            color: var(--text-light);
+        }
+
+        .post-type-btn.active i {
+            color: var(--primary-blue);
+        }
+
+        .post-type-btn span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .post-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 1px solid var(--gray-medium);
+            border-radius: 10px;
+            resize: vertical;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .post-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--gray-medium);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .upload-area i {
+            font-size: 40px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .upload-area small {
+            color: var(--text-light);
+        }
+
+        .location-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-medium);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .location-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .post-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .post-btn:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Stats Card */
+        .stats-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-card h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+        }
+
+        .stat-text h4 {
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .stat-text p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        /* Feed Section */
+        .feed {
+            flex: 1;
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .feed-header h2 {
+            font-size: 24px;
+            color: var(--text-dark);
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--gray-medium);
+            border-radius: 20px;
+            background: var(--white);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+
+        /* Post Cards */
+        .post-card {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .user-info h3 {
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        .user-info p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .post-time {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .post-text {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .post-media {
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .post-media img, .post-media video {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        .audio-player {
+            width: 100%;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .audio-player i {
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+
+        .audio-controls {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-progress {
+            flex: 1;
+            height: 4px;
+            background: var(--gray-medium);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .audio-progress-bar {
+            height: 100%;
+            background: var(--primary-blue);
+            width: 30%;
+        }
+
+        .post-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .post-location i {
+            color: var(--primary-blue);
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-top: 1px solid var(--gray-medium);
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .action-btn:hover {
+            background: var(--gray-light);
+            color: var(--primary-blue);
+        }
+
+        .action-btn.active {
+            color: var(--primary-blue);
+        }
+
+        .poll-section {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .poll-section h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .poll-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .poll-option {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--gray-medium);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .poll-option:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .poll-option.resolved {
+            border-color: var(--success-green);
+            color: var(--success-green);
+        }
+
+        .poll-option.under-maintenance {
+            border-color: var(--warning-orange);
+            color: var(--warning-orange);
+        }
+
+        .poll-option.not-resolved {
+            border-color: var(--error-red);
+            color: var(--error-red);
+        }
+
+        .poll-option.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .poll-option.resolved.active {
+            background: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .poll-option.under-maintenance.active {
+            background: var(--warning-orange);
+            border-color: var(--warning-orange);
+        }
+
+        .poll-option.not-resolved.active {
+            background: var(--error-red);
+            border-color: var(--error-red);
+        }
+
+        .poll-stats {
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .comments-section {
+            padding: 20px;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--gray-medium);
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .comment-input input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .comment-btn {
+            padding: 0 20px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .comment {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .comment-user {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-blue);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bdc1c6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--white);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc1c6;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+            
+            .post-type-selector {
+                flex-wrap: wrap;
+            }
+            
+            .post-type-btn {
+                flex: 0 0 calc(50% - 5px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .poll-options {
+                flex-direction: column;
+            }
+            
+            .filter-options {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-draw-polygon"></i>
+                    <span>Civica</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="#">Map</a>
+                    <a href="#">Reports</a>
+                    <a href="#">Rewards</a>
+                    <a href="#">Profile</a>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar">JD</div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="dashboard">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <!-- Create Post Card -->
+                <div class="create-post-card">
+                    <h2><i class="fas fa-plus-circle"></i> Report an Issue</h2>
+                    
+                    <div class="post-type-selector">
+                        <div class="post-type-btn active" data-type="text">
+                            <i class="fas fa-font"></i>
+                            <span>Text</span>
+                        </div>
+                        <div class="post-type-btn" data-type="image">
+                            <i class="fas fa-image"></i>
+                            <span>Image</span>
+                        </div>
+                        <div class="post-type-btn" data-type="video">
+                            <i class="fas fa-video"></i>
+                            <span>Video</span>
+                        </div>
+                        <div class="post-type-btn" data-type="voice">
+                            <i class="fas fa-microphone"></i>
+                            <span>Voice</span>
+                        </div>
+                    </div>
+                    
+                    <textarea class="post-input" placeholder="Describe the issue you've observed..."></textarea>
+                    
+                    <div class="upload-area" id="uploadArea" style="display: none;">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Upload your file</p>
+                        <small>Click or drag and drop</small>
+                    </div>
+                    
+                    <input type="text" class="location-input" placeholder="📍 Add location (optional)">
+                    
+                    <button class="post-btn">Post Issue</button>
+                </div>
+                
+                <!-- Stats Card -->
+                <div class="stats-card">
+                    <h3>Your Impact</h3>
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <div class="stat-icon">
+                                <i class="fas fa-flag"></i>
+                            </div>
+                            <div class="stat-text">
+                                <h4>Issues Reported</h4>
+                                <p>Your contributions</p>
+                            </div>
+                        </div>
+                        <div class="stat-value">12</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-text">
+                                <h4>Issues Resolved</h4>
+                                <p>Successfully fixed</p>
+                            </div>
+                        </div>
+                        <div class="stat-value">8</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-info">
+                            <div class="stat-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="stat-text">
+                                <h4>Reward Points</h4>
+                                <p>Earned so far</p>
+                            </div>
+                        </div>
+                        <div class="stat-value">450</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feed Section -->
+            <div class="feed">
+                <div class="feed-header">
+                    <h2>Community Issues</h2>
+                    <div class="filter-options">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Nearby</button>
+                        <button class="filter-btn">Recent</button>
+                        <button class="filter-btn">Popular</button>
+                    </div>
+                </div>
+                
+                <!-- Post 1 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <div class="user-avatar-small">AM</div>
+                            <div class="user-info">
+                                <h3>Anonymous User</h3>
+                                <p>Community Member</p>
+                            </div>
+                        </div>
+                        <div class="post-time">2 hours ago</div>
+                    </div>
+                    
+                    <div class="post-content">
+                        <div class="post-text">
+                            <p>Broken traffic light at the intersection of Main Street and 5th Avenue. This is causing traffic congestion and safety concerns during rush hours.</p>
+                        </div>
+                        
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Traffic light issue">
+                        </div>
+                        
+                        <div class="post-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Main Street & 5th Avenue, Downtown</span>
+                        </div>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <button class="action-btn">
+                            <i class="far fa-comment"></i>
+                            <span>24 Comments</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="far fa-share-square"></i>
+                            <span>Share</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="far fa-bookmark"></i>
+                            <span>Save</span>
+                        </button>
+                    </div>
+                    
+                    <div class="poll-section">
+                        <h4>What's the status of this issue?</h4>
+                        <div class="poll-options">
+                            <div class="poll-option resolved">Resolved</div>
+                            <div class="poll-option under-maintenance active">Under Maintenance</div>
+                            <div class="poll-option not-resolved">Not Resolved</div>
+                        </div>
+                        <div class="poll-stats">42 people voted • 65% say Under Maintenance</div>
+                    </div>
+                    
+                    <div class="comments-section">
+                        <div class="comment-input">
+                            <input type="text" placeholder="Add a comment...">
+                            <button class="comment-btn">Post</button>
+                        </div>
+                        
+                        <div class="comment">
+                            <div class="comment-avatar">RM</div>
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <span class="comment-user">Rahul M.</span>
+                                    <span class="comment-time">1 hour ago</span>
+                                </div>
+                                <div class="comment-text">
+                                    I saw municipal workers there this morning. They were assessing the damage.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comment">
+                            <div class="comment-avatar">SP</div>
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <span class="comment-user">Sarah P.</span>
+                                    <span class="comment-time">45 minutes ago</span>
+                                </div>
+                                <div class="comment-text">
+                                    This has been an issue for 3 days now. Hope they fix it soon!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post 2 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <div class="user-avatar-small">TP</div>
+                            <div class="user-info">
+                                <h3>Anonymous User</h3>
+                                <p>Community Member</p>
+                            </div>
+                        </div>
+                        <div class="post-time">5 hours ago</div>
+                    </div>
+                    
+                    <div class="post-content">
+                        <div class="post-text">
+                            <p>Large pothole on Oak Street near the community park. It's getting deeper with each rain and is damaging vehicles.</p>
+                        </div>
+                        
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1542224566-6e85f2eaf2e6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Pothole issue">
+                        </div>
+                        
+                        <div class="post-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Oak Street, near Community Park</span>
+                        </div>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <button class="action-btn">
+                            <i class="far fa-comment"></i>
+                            <span>18 Comments</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="far fa-share-square"></i>
+                            <span>Share</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="far fa-bookmark"></i>
+                            <span>Save</span>
+                        </button>
+                    </div>
+                    
+                    <div class="poll-section">
+                        <h4>What's the status of this issue?</h4>
+                        <div class="poll-options">
+                            <div class="poll-option resolved">Resolved</div>
+                            <div class="poll-option under-maintenance">Under Maintenance</div>
+                            <div class="poll-option not-resolved active">Not Resolved</div>
+                        </div>
+                        <div class="poll-stats">31 people voted • 74% say Not Resolved</div>
+                    </div>
+                    
+                    <div class="comments-section">
+                        <div class="comment-input">
+                            <input type="text" placeholder="Add a comment...">
+                            <button class="comment-btn">Post</button>
+                        </div>
+                        
+                        <div class="comment">
+                            <div class="comment-avatar">AK</div>
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <span class="comment-user">Amit K.</span>
+                                    <span class="comment-time">3 hours ago</span>
+                                </div>
+                                <div class="comment-text">
+                                    My car tire got damaged because of this pothole yesterday. Really need to get this fixed ASAP.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post 3 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <div class="user-avatar-small">LS</div>
+                            <div class="user-info">
+                                <h3>Anonymous User</h3>
+                                <p>Community Member</p>
+                            </div>
+                        </div>
+                        <div class="post-time">1 day ago</div>
+                    </div>
+                    
+                    <div class="post-content">
+                        <div class="post-text">
+                            <p>Street light not working on Maple Avenue between 7th and 8th streets. The area is completely dark at night, making it unsafe for pedestrians.</p>
+                        </div>
+                        
+                        <div class="post-media">
+                            <img src="https://images.unsplash.com/photo-1517400508447-f8dd5186e3f0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Street light issue">
+                        </div>
+                        
+                        <div class="post-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Maple Avenue, between 7th & 8th Street</span>
+                        </div>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <button class="action-btn">
+                            <i class="far fa-comment"></i>
+                            <span>32 Comments</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="far fa-share-square"></i>
+                            <span>Share</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="far fa-bookmark"></i>
+                            <span>Save</span>
+                        </button>
+                    </div>
+                    
+                    <div class="poll-section">
+                        <h4>What's the status of this issue?</h4>
+                        <div class="poll-options">
+                            <div class="poll-option resolved active">Resolved</div>
+                            <div class="poll-option under-maintenance">Under Maintenance</div>
+                            <div class="poll-option not-resolved">Not Resolved</div>
+                        </div>
+                        <div class="poll-stats">56 people voted • 82% say Resolved</div>
+                    </div>
+                    
+                    <div class="comments-section">
+                        <div class="comment-input">
+                            <input type="text" placeholder="Add a comment...">
+                            <button class="comment-btn">Post</button>
+                        </div>
+                        
+                        <div class="comment">
+                            <div class="comment-avatar">NJ</div>
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <span class="comment-user">Neha J.</span>
+                                    <span class="comment-time">20 hours ago</span>
+                                </div>
+                                <div class="comment-text">
+                                    The light was fixed this morning! Thanks to everyone who reported this issue.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comment">
+                            <div class="comment-avatar">DM</div>
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <span class="comment-user">David M.</span>
+                                    <span class="comment-time">18 hours ago</span>
+                                </div>
+                                <div class="comment-text">
+                                    Confirmed! The light is working now. Great to see quick action from the authorities.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Civica</h3>
+                    <p>Making communities better through technology and citizen engagement.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Report an Issue</a></li>
+                        <li><a href="#">Interactive Map</a></li>
+                        <li><a href="#">Rewards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@civica.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Community St, City, State 12345</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Civica. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Post type selector
+        const postTypeButtons = document.querySelectorAll('.post-type-btn');
+        const uploadArea = document.getElementById('uploadArea');
+        const postInput = document.querySelector('.post-input');
+        
+        postTypeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                postTypeButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const type = this.getAttribute('data-type');
+                
+                // Update placeholder text and show/hide upload area
+                if (type === 'text') {
+                    postInput.placeholder = "Describe the issue you've observed...";
+                    uploadArea.style.display = 'none';
+                } else {
+                    postInput.placeholder = "Add a description (optional)...";
+                    uploadArea.style.display = 'block';
+                    
+                    // Update upload area content based on type
+                    const icon = uploadArea.querySelector('i');
+                    const title = uploadArea.querySelector('p');
+                    
+                    if (type === 'image') {
+                        icon.className = 'fas fa-image';
+                        title.textContent = 'Upload an image';
+                    } else if (type === 'video') {
+                        icon.className = 'fas fa-video';
+                        title.textContent = 'Upload a video';
+                    } else if (type === 'voice') {
+                        icon.className = 'fas fa-microphone';
+                        title.textContent = 'Record or upload voice note';
+                    }
+                }
+            });
+        });
+        
+        // Poll functionality
+        const pollOptions = document.querySelectorAll('.poll-option');
+        
+        pollOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const parent = this.parentElement;
+                const options = parent.querySelectorAll('.poll-option');
+                
+                // Remove active class from all options in this poll
+                options.forEach(opt => opt.classList.remove('active'));
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+                
+                // Update poll stats (in a real app, this would come from the server)
+                const stats = this.parentElement.nextElementSibling;
+                const totalVotes = Math.floor(Math.random() * 50) + 20;
+                const percentage = Math.floor(Math.random() * 30) + 60;
+                
+                if (this.classList.contains('resolved')) {
+                    stats.textContent = `${totalVotes} people voted • ${percentage}% say Resolved`;
+                } else if (this.classList.contains('under-maintenance')) {
+                    stats.textContent = `${totalVotes} people voted • ${percentage}% say Under Maintenance`;
+                } else {
+                    stats.textContent = `${totalVotes} people voted • ${percentage}% say Not Resolved`;
+                }
+            });
+        });
+        
+        // Comment functionality
+        const commentButtons = document.querySelectorAll('.comment-btn');
+        
+        commentButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                const commentText = input.value.trim();
+                
+                if (commentText) {
+                    const commentsSection = this.closest('.comments-section');
+                    const newComment = document.createElement('div');
+                    newComment.className = 'comment';
+                    
+                    // In a real app, this would use the actual user data
+                    const userInitials = 'YU'; // This would be dynamic
+                    const randomName = ['You', 'Anonymous User'][Math.floor(Math.random() * 2)];
+                    
+                    newComment.innerHTML = `
+                        <div class="comment-avatar">${userInitials}</div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <span class="comment-user">${randomName}</span>
+                                <span class="comment-time">just now</span>
+                            </div>
+                            <div class="comment-text">${commentText}</div>
+                        </div>
+                    `;
+                    
+                    // Insert new comment before the comment input
+                    commentsSection.insertBefore(newComment, commentsSection.querySelector('.comment-input'));
+                    
+                    // Clear input
+                    input.value = '';
+                    
+                    // Update comment count
+                    const postActions = this.closest('.post-card').querySelector('.post-actions');
+                    const commentBtn = postActions.querySelector('.action-btn');
+                    const currentCount = parseInt(commentBtn.querySelector('span').textContent) || 0;
+                    commentBtn.querySelector('span').textContent = `${currentCount + 1} Comments`;
+                }
+            });
+        });
+        
+        // Post submission
+        const postButton = document.querySelector('.post-btn');
+        
+        postButton.addEventListener('click', function() {
+            const activeType = document.querySelector('.post-type-btn.active').getAttribute('data-type');
+            const postText = postInput.value.trim();
+            const location = document.querySelector('.location-input').value.trim();
+            
+            if (!postText && activeType === 'text') {
+                alert('Please describe the issue before posting.');
+                return;
+            }
+            
+            if (postText || activeType !== 'text') {
+                // In a real app, this would send data to the server
+                alert('Issue reported successfully! It will be reviewed and forwarded to the appropriate authorities.');
+                
+                // Reset form
+                postInput.value = '';
+                document.querySelector('.location-input').value = '';
+                document.querySelector('.post-type-btn').click(); // Reset to text type
+            }
+        });
+        
+        // Make login button work on homepage (if coming from homepage)
+        if (window.location.search.includes('from=login')) {
+            // Scroll to feed section
+            document.querySelector('.feed').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

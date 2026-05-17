@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civica - Civic Complaint System</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #34495e;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .nav-tab:hover {
+            background: #3d566e;
+        }
+
+        .nav-tab.active {
+            background: #3498db;
+            border-bottom: 3px solid #e74c3c;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        textarea, input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .result-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #27ae60;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-urgent {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .status-normal {
+            background: #27ae60;
+            color: white;
+        }
+
+        .file-info {
+            background: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .media-preview {
+            max-width: 300px;
+            max-height: 200px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 2px solid #bdc3c7;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .health-status {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .health-good {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .health-mock {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Civica</h1>
+            <p>AI-Powered Civic Complaint Management System</p>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="switchTab('complaint', this)">📝 File Complaint</div>
+            <div class="nav-tab" onclick="switchTab('media', this)">🎤 Media Processing</div>
+            <div class="nav-tab" onclick="switchTab('status', this)">🔍 System Status</div>
+        </div>
+
+        <!-- Complaint Tab -->
+        <div id="complaint" class="tab-content active">
+            <h2>File New Complaint</h2>
+            <div class="health-status health-good" id="healthStatus">
+                Checking system status...
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="useSimpleMode" onchange="toggleInputMode()"> 
+                    Use Simple Mode (Text Description Only)
+                </label>
+                <small style="color: #666; font-size: 0.9em; display: block; margin-top: 5px;">
+                    Simple mode allows you to describe the issue in your own words
+                </small>
+            </div>
+            
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label for="complaintKeyword">Issue Type:</label>
+                    <input type="text" id="complaintKeyword" placeholder="e.g., pothole, garbage, leakage, streetlight, accident" required>
+                    <small style="color: #666; font-size: 0.9em;">Enter the main issue keyword</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintLocation">Location:</label>
+                    <input type="text" id="complaintLocation" placeholder="e.g., Main Street, City Center, Near School" required>
+                    <small style="color: #666; font-size: 0.9em;">Enter the specific location where the issue occurred</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintText">Additional Details (Optional):</label>
+                    <textarea id="complaintText" placeholder="Add any additional details about the issue..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Add Media (Optional):</label>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <label for="imageUpload">📷 Upload Image:</label>
+                            <input type="file" id="imageUpload" accept="image/*">
+                            <div id="imagePreview" class="hidden"></div>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <label for="audioUpload">🎤 Upload Audio:</label>
+                            <input type="file" id="audioUpload" accept="audio/*">
+                            <div id="audioInfo" class="file-info hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">🚀 Process Complaint</button>
+                <button type="button" class="btn" onclick="clearForm()">🗑️ Clear Form</button>
+            </form>
+
+            <div id="complaintResult" class="result-container hidden">
+                <h3>Processing Results</h3>
+                <div id="resultContent"></div>
+            </div>
+        </div>
+
+        <!-- Media Processing Tab -->
+        <div id="media" class="tab-content">
+            <h2>Media Processing</h2>
+            
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>🖼️ Image to Text</h3>
+                    <div class="form-group">
+                        <input type="file" id="imageFile" accept="image/*">
+                        <div id="imagePreviewMedia" class="hidden" style="margin-top: 10px;"></div>
+                    </div>
+                    <button class="btn" onclick="processImage()">Extract Text from Image</button>
+                    <div id="imageResult" class="result-container hidden"></div>
+                </div>
+
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>🎤 Audio to Text</h3>
+                    <div class="form-group">
+                        <input type="file" id="audioFile" accept="audio/*">
+                        <div id="audioInfoMedia" class="file-info hidden"></div>
+                    </div>
+                    <button class="btn" onclick="processAudio()">Transcribe Audio</button>
+                    <div id="audioResult" class="result-container hidden"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Status Tab -->
+        <div id="status" class="tab-content">
+            <h2>System Status & Information</h2>
+            
+            <div class="result-container">
+                <h3>📊 Available Categories</h3>
+                <div id="categoriesList" style="margin: 15px 0;"></div>
+                
+                <h3>🚨 Urgent Keywords</h3>
+                <div id="urgentKeywords" style="margin: 15px 0;"></div>
+                
+                <h3>🔧 API Endpoints</h3>
+                <div class="result-item">
+                    <strong>POST /process/complaint</strong> - Process text complaint
+                </div>
+                <div class="result-item">
+                    <strong>POST /process/complete</strong> - Process complaint with media
+                </div>
+                <div class="result-item">
+                    <strong>POST /process/image</strong> - Extract text from image
+                </div>
+                <div class="result-item">
+                    <strong>POST /process/audio</strong> - Transcribe audio
+                </div>
+                <div class="result-item">
+                    <strong>GET /health</strong> - System health check
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        const VERSION = '2.0.0'; // Force cache refresh
+        
+        // Add timestamp to force cache refresh
+        const CACHE_BUST = '?v=' + Date.now();
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkHealth();
+            loadCategories();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Image preview
+            const imageUpload = document.getElementById('imageUpload');
+            const imageFile = document.getElementById('imageFile');
+            const audioUpload = document.getElementById('audioUpload');
+            const audioFile = document.getElementById('audioFile');
+            const complaintForm = document.getElementById('complaintForm');
+
+            if (imageUpload) {
+                imageUpload.addEventListener('change', function(e) {
+                    previewImage(e.target.files[0], 'imagePreview');
+                });
+            }
+
+            if (imageFile) {
+                imageFile.addEventListener('change', function(e) {
+                    previewImage(e.target.files[0], 'imagePreviewMedia');
+                });
+            }
+
+            if (audioUpload) {
+                audioUpload.addEventListener('change', function(e) {
+                    showAudioInfo(e.target.files[0], 'audioInfo');
+                });
+            }
+
+            if (audioFile) {
+                audioFile.addEventListener('change', function(e) {
+                    showAudioInfo(e.target.files[0], 'audioInfoMedia');
+                });
+            }
+
+            if (complaintForm) {
+                complaintForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    processComplaint();
+                });
+            }
+        }
+
+        function switchTab(tabName, element) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            const targetTab = document.getElementById(tabName);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+            if (element) {
+                element.classList.add('active');
+            }
+        }
+
+        function previewImage(file, previewId) {
+            const preview = document.getElementById(previewId);
+            if (!preview) return;
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" class="media-preview" alt="Preview">`;
+                    preview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.classList.add('hidden');
+            }
+        }
+
+        function showAudioInfo(file, infoId) {
+            const info = document.getElementById(infoId);
+            if (!info) return;
+
+            if (file) {
+                info.innerHTML = `
+                    <strong>File:</strong> ${file.name}<br>
+                    <strong>Size:</strong> ${(file.size / 1024).toFixed(2)} KB<br>
+                    <strong>Type:</strong> ${file.type}
+                `;
+                info.classList.remove('hidden');
+            } else {
+                info.classList.add('hidden');
+            }
+        }
+
+        async function checkHealth() {
+            try {
+                const healthStatus = document.getElementById('healthStatus');
+                if (!healthStatus) return;
+
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'healthy') {
+                    healthStatus.className = data.mock_mode ? 
+                        'health-status health-mock' : 'health-status health-good';
+                    healthStatus.innerHTML = data.mock_mode ?
+                        '🟡 System running in MOCK MODE (using simulated AI)' :
+                        '🟢 System is healthy (AI models loaded)';
+                } else {
+                    healthStatus.className = 'health-status health-danger';
+                    healthStatus.innerHTML = '🔴 System is experiencing issues';
+                }
+            } catch (error) {
+                const healthStatus = document.getElementById('healthStatus');
+                if (healthStatus) {
+                    healthStatus.innerHTML = '🔴 Cannot connect to backend server';
+                }
+            }
+        }
+
+        async function loadCategories() {
+            try {
+                const categoriesList = document.getElementById('categoriesList');
+                const urgentKeywords = document.getElementById('urgentKeywords');
+                
+                if (!categoriesList || !urgentKeywords) return;
+
+                const response = await fetch(`${API_BASE}/categories`);
+                const data = await response.json();
+                
+                categoriesList.innerHTML = 
+                    data.categories.map(cat => `<span class="category-badge">${cat}</span>`).join('');
+                
+                urgentKeywords.innerHTML = 
+                    data.urgent_keywords.map(word => `<span style="background: #e74c3c; color: white; padding: 5px 10px; border-radius: 15px; margin: 5px; display: inline-block;">${word}</span>`).join('');
+            } catch (error) {
+                console.error('Failed to load categories:', error);
+            }
+        }
+
+        async function processComplaint() {
+            console.log('Processing complaint...');
+            const useSimpleMode = document.getElementById('useSimpleMode').checked;
+            const complaintKeyword = document.getElementById('complaintKeyword');
+            const complaintLocation = document.getElementById('complaintLocation');
+            const complaintText = document.getElementById('complaintText');
+            const imageFile = document.getElementById('imageUpload');
+            const audioFile = document.getElementById('audioUpload');
+            
+            console.log('Form elements found:', {
+                useSimpleMode,
+                complaintKeyword: complaintKeyword?.value,
+                complaintLocation: complaintLocation?.value,
+                complaintText: complaintText?.value,
+                imageFile: imageFile?.files[0]?.name,
+                audioFile: audioFile?.files[0]?.name
+            });
+
+            if (useSimpleMode) {
+                // Simple mode: use text-only approach
+                if (!complaintText || !complaintText.value.trim()) {
+                    alert('Please describe the issue');
+                    return;
+                }
+
+                showLoading('complaintResult', 'Processing your complaint...');
+
+                try {
+                    const formData = new FormData();
+                    formData.append('text', complaintText.value.trim());
+                    
+                    if (imageFile && imageFile.files[0]) {
+                        formData.append('image', imageFile.files[0]);
+                    }
+                    if (audioFile && audioFile.files[0]) {
+                        formData.append('audio', audioFile.files[0]);
+                    }
+
+                    const response = await fetch(`${API_BASE}/process/text`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        displayComplaintResult(result);
+                    } else {
+                        throw new Error(result.detail || 'Processing failed');
+                    }
+                } catch (error) {
+                    console.error('Error in simple mode:', error);
+                    showError('complaintResult', error.message);
+                }
+            } else {
+                // Enhanced mode: use keyword+location approach
+                if (!complaintKeyword || !complaintKeyword.value.trim()) {
+                    alert('Please enter the issue type (keyword)');
+                    return;
+                }
+                if (!complaintLocation || !complaintLocation.value.trim()) {
+                    alert('Please enter the location');
+                    return;
+                }
+
+                showLoading('complaintResult', 'Processing your complaint...');
+
+                try {
+                    const formData = new FormData();
+                    
+                    // Add keyword and location (required)
+                    formData.append('keyword', complaintKeyword.value.trim());
+                    formData.append('location', complaintLocation.value.trim());
+                    
+                    // Add optional text details
+                    if (complaintText && complaintText.value.trim()) {
+                        formData.append('text', complaintText.value.trim());
+                    }
+                    
+                    // Add media files
+                    if (imageFile && imageFile.files[0]) {
+                        formData.append('image', imageFile.files[0]);
+                    }
+                    if (audioFile && audioFile.files[0]) {
+                        formData.append('audio', audioFile.files[0]);
+                    }
+
+                    const response = await fetch(`${API_BASE}/process/complete`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        displayComplaintResult(result);
+                    } else {
+                        throw new Error(result.detail || 'Processing failed');
+                    }
+                } catch (error) {
+                    console.error('Error in enhanced mode:', error);
+                    showError('complaintResult', error.message);
+                }
+            }
+        }
+
+        async function processImage() {
+            const fileInput = document.getElementById('imageFile');
+            if (!fileInput || !fileInput.files[0]) {
+                alert('Please select an image file');
+                return;
+            }
+
+            showLoading('imageResult', 'Extracting text from image...');
+
+            try {
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+
+                const response = await fetch(`${API_BASE}/process/image`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const imageResult = document.getElementById('imageResult');
+                    if (imageResult) {
+                        imageResult.innerHTML = `
+                            <h4>Image Analysis Result</h4>
+                            <div class="result-item">
+                                <strong>Extracted Text:</strong> ${result.text}
+                            </div>
+                            <div class="result-item">
+                                <strong>Filename:</strong> ${result.filename}
+                            </div>
+                            <div class="result-item">
+                                <strong>Mode:</strong> ${result.mock_mode ? 'Mock Mode' : 'AI Mode'}
+                            </div>
+                        `;
+                        imageResult.classList.remove('hidden');
+                    }
+                } else {
+                    throw new Error(result.detail || 'Image processing failed');
+                }
+            } catch (error) {
+                showError('imageResult', error.message);
+            }
+        }
+
+        async function processAudio() {
+            const fileInput = document.getElementById('audioFile');
+            if (!fileInput || !fileInput.files[0]) {
+                alert('Please select an audio file');
+                return;
+            }
+
+            showLoading('audioResult', 'Transcribing audio...');
+
+            try {
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+
+                const response = await fetch(`${API_BASE}/process/audio`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const audioResult = document.getElementById('audioResult');
+                    if (audioResult) {
+                        audioResult.innerHTML = `
+                            <h4>Audio Transcription Result</h4>
+                            <div class="result-item">
+                                <strong>Transcribed Text:</strong> ${result.text}
+                            </div>
+                            <div class="result-item">
+                                <strong>Filename:</strong> ${result.filename}
+                            </div>
+                            <div class="result-item">
+                                <strong>Mode:</strong> ${result.mock_mode ? 'Mock Mode' : 'AI Mode'}
+                            </div>
+                        `;
+                        audioResult.classList.remove('hidden');
+                    }
+                } else {
+                    throw new Error(result.detail || 'Audio processing failed');
+                }
+            } catch (error) {
+                showError('audioResult', error.message);
+            }
+        }
+
+        function displayComplaintResult(result) {
+            const resultContent = document.getElementById('resultContent');
+            if (!resultContent) return;
+            
+            let mediaInfo = '';
+            if (result.media_info) {
+                if (result.media_info.image) {
+                    mediaInfo += `<div class="result-item">
+                        <strong>📷 Image:</strong> ${result.media_info.image.filename}<br>
+                        <strong>Description:</strong> ${result.media_info.image.description}
+                    </div>`;
+                }
+                if (result.media_info.audio) {
+                    mediaInfo += `<div class="result-item">
+                        <strong>🎤 Audio:</strong> ${result.media_info.audio.filename}<br>
+                        <strong>Transcription:</strong> ${result.media_info.audio.transcription}
+                    </div>`;
+                }
+            }
+
+            resultContent.innerHTML = `
+                <div class="result-item">
+                    <strong>Complaint ID:</strong> ${result.complaint_id}
+                </div>
+                <div class="result-item">
+                    <strong>Issue Type:</strong> ${result.keyword || 'N/A'}
+                </div>
+                <div class="result-item">
+                    <strong>Location:</strong> ${result.location || 'N/A'}
+                </div>
+                <div class="result-item">
+                    <strong>Refined Complaint:</strong> ${result.refined_text}
+                </div>
+                <div class="result-item">
+                    <strong>Category:</strong> <span class="category-badge">${result.category}</span>
+                    <strong>Confidence:</strong> ${(result.confidence * 100).toFixed(1)}%
+                </div>
+                <div class="result-item">
+                    <strong>Priority:</strong> 
+                    <span class="status-indicator ${result.urgent ? 'status-urgent' : 'status-normal'}">
+                        ${result.urgent ? '🚨 URGENT' : '✅ Normal'}
+                    </span>
+                </div>
+                ${mediaInfo}
+                <div class="result-item">
+                    <strong>Processing Mode:</strong> ${result.mock_mode ? 'Mock Mode (Simulated AI)' : 'AI Mode (Real Models)'}
+                </div>
+                <div class="result-item">
+                    <strong>Status:</strong> ✅ Complaint saved to system and routed to ${result.category} department
+                </div>
+            `;
+            
+            const complaintResult = document.getElementById('complaintResult');
+            if (complaintResult) {
+                complaintResult.classList.remove('hidden');
+            }
+        }
+
+        function showLoading(containerId, message) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div>${message}</div>
+                </div>
+            `;
+            container.classList.remove('hidden');
+        }
+
+        function showError(containerId, message) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = `
+                <div style="color: #e74c3c; text-align: center; padding: 20px;">
+                    <h3>❌ Error</h3>
+                    <p>${message}</p>
+                </div>
+            `;
+            container.classList.remove('hidden');
+        }
+
+        function toggleInputMode() {
+            const useSimpleMode = document.getElementById('useSimpleMode').checked;
+            const keywordField = document.getElementById('complaintKeyword');
+            const locationField = document.getElementById('complaintLocation');
+            const textField = document.getElementById('complaintText');
+            
+            if (useSimpleMode) {
+                // Hide keyword and location fields, show text field as main input
+                keywordField.parentElement.style.display = 'none';
+                locationField.parentElement.style.display = 'none';
+                textField.parentElement.style.display = 'block';
+                textField.placeholder = 'Please describe the civic issue in detail...';
+                textField.required = true;
+            } else {
+                // Show keyword and location fields, text field as optional
+                keywordField.parentElement.style.display = 'block';
+                locationField.parentElement.style.display = 'block';
+                textField.parentElement.style.display = 'block';
+                textField.placeholder = 'Add any additional details about the issue...';
+                textField.required = false;
+            }
+        }
+
+        function clearForm() {
+            const complaintForm = document.getElementById('complaintForm');
+            const complaintResult = document.getElementById('complaintResult');
+            const imagePreview = document.getElementById('imagePreview');
+            const audioInfo = document.getElementById('audioInfo');
+            const useSimpleMode = document.getElementById('useSimpleMode');
+
+            if (complaintForm) complaintForm.reset();
+            if (complaintResult) complaintResult.classList.add('hidden');
+            if (imagePreview) imagePreview.classList.add('hidden');
+            if (audioInfo) audioInfo.classList.add('hidden');
+            if (useSimpleMode) useSimpleMode.checked = false;
+            
+            // Reset form display
+            toggleInputMode();
+        }
+    </script>
+</body>
+</html>

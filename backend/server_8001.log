@@ -1,0 +1,69 @@
+INFO:     Will watch for changes in these directories: ['f:\\Civica (1) - Copy\\Civica\\backend']
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     Started reloader process [25984] using WatchFiles
+f:\Civica (1) - Copy\Civica\backend\app\services\gemini_service.py:1: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+2026-05-06 09:01:43,572 - app.main - INFO - Initializing database...
+2026-05-06 09:01:43,574 - app.main - INFO - Database initialized successfully
+INFO:     Started server process [29420]
+INFO:     Waiting for application startup.
+2026-05-06 09:01:43,605 - app.main - INFO - Starting Civica Backend API v2.0.0
+2026-05-06 09:01:43,605 - app.main - INFO - Environment: Production
+2026-05-06 09:01:43,605 - app.main - INFO - Database: sqlite:///./civica.db
+2026-05-06 09:01:43,605 - app.main - INFO - CORS Origins: []
+2026-05-06 09:01:43,605 - app.main - INFO - Application started successfully
+INFO:     Application startup complete.
+2026-05-06 10:01:48,438 - app.main - INFO - Request POST /api/auth/signup completed in 0.873s with status 200
+DEBUG: Starting create_post function
+INFO:     127.0.0.1:59539 - "POST /api/auth/signup HTTP/1.1" 200 OK
+2026-05-06 10:02:31,928 - app.main - INFO - Request POST /api/auth/login completed in 0.816s with status 200
+INFO:     127.0.0.1:54165 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-05-06 10:02:32,521 - app.main - INFO - Request GET /api/auth/me completed in 0.088s with status 200
+INFO:     127.0.0.1:53571 - "GET /api/auth/me HTTP/1.1" 200 OK
+2026-05-06 10:02:32,674 - app.main - INFO - Request GET /api/auth/me completed in 0.023s with status 200
+INFO:     127.0.0.1:54680 - "GET /api/auth/me HTTP/1.1" 200 OK
+2026-05-06 10:02:33,211 - app.main - INFO - Request GET /api/posts/ completed in 0.821s with status 200
+INFO:     127.0.0.1:53570 - "GET /api/posts/ HTTP/1.1" 200 OK
+2026-05-06 10:02:33,699 - app.main - INFO - Request GET /api/posts/ completed in 0.474s with status 200
+INFO:     127.0.0.1:58896 - "GET /api/posts/ HTTP/1.1" 200 OK
+2026-05-06 10:02:34,487 - app.main - INFO - Request GET /uploads/3ea83ae3-7617-41f2-b550-a32621be630a.jpg completed in 0.003s with status 304
+INFO:     127.0.0.1:62412 - "GET /uploads/3ea83ae3-7617-41f2-b550-a32621be630a.jpg HTTP/1.1" 304 Not Modified
+2026-05-06 10:03:12,719 - app.main - INFO - Request GET /api/posts/me completed in 0.114s with status 200
+INFO:     127.0.0.1:49667 - "GET /api/posts/me HTTP/1.1" 200 OK
+2026-05-06 10:03:13,175 - app.main - INFO - Request GET /api/posts/me completed in 0.142s with status 200
+INFO:     127.0.0.1:59245 - "GET /api/posts/me HTTP/1.1" 200 OK
+2026-05-06 10:03:35,786 - app.main - INFO - Request GET /api/auth/me completed in 0.041s with status 200
+INFO:     127.0.0.1:54351 - "GET /api/auth/me HTTP/1.1" 200 OK
+2026-05-06 10:03:36,029 - app.main - INFO - Request GET /api/auth/me completed in 0.026s with status 200
+INFO:     127.0.0.1:51552 - "GET /api/auth/me HTTP/1.1" 200 OK
+2026-05-06 10:03:36,528 - app.main - INFO - Request GET /api/posts/ completed in 0.784s with status 200
+INFO:     127.0.0.1:54350 - "GET /api/posts/ HTTP/1.1" 200 OK
+2026-05-06 10:03:37,417 - app.main - INFO - Request GET /api/posts/ completed in 0.877s with status 200
+INFO:     127.0.0.1:50321 - "GET /api/posts/ HTTP/1.1" 200 OK
+2026-05-06 10:03:49,310 - app.main - INFO - Request GET /api/posts/me completed in 0.120s with status 200
+INFO:     127.0.0.1:59041 - "GET /api/posts/me HTTP/1.1" 200 OK
+2026-05-06 10:03:49,600 - app.main - INFO - Request GET /api/posts/me completed in 0.147s with status 200
+INFO:     127.0.0.1:62125 - "GET /api/posts/me HTTP/1.1" 200 OK
+2026-05-06 10:06:19,178 - googlemaps.client - INFO - API queries_quota: 60
+2026-05-06 10:06:19,179 - app.services.maps_service - INFO - Google Maps client initialized successfully
+2026-05-06 10:06:19,181 - app.main - INFO - Request GET /api/maps/issues completed in 0.040s with status 200
+INFO:     127.0.0.1:62451 - "GET /api/maps/issues?cluster=false HTTP/1.1" 200 OK
+2026-05-06 10:06:19,409 - app.main - INFO - Request GET /api/maps/issues completed in 0.006s with status 200
+INFO:     127.0.0.1:49828 - "GET /api/maps/issues?cluster=false HTTP/1.1" 200 OK
+2026-05-06 10:06:24,637 - app.main - INFO - Request GET /api/maps/nearby completed in 0.012s with status 200
+INFO:     127.0.0.1:51908 - "GET /api/maps/nearby?latitude=9.951399&longitude=76.629772&radius_km=5 HTTP/1.1" 200 OK
+2026-05-06 10:07:21,492 - app.main - INFO - Request GET /api/auth/me completed in 0.016s with status 200
+INFO:     127.0.0.1:62457 - "GET /api/auth/me HTTP/1.1" 200 OK
+2026-05-06 10:07:21,752 - app.main - INFO - Request GET /api/auth/me completed in 0.016s with status 200
+INFO:     127.0.0.1:59999 - "GET /api/auth/me HTTP/1.1" 200 OK
+2026-05-06 10:07:22,112 - app.main - INFO - Request GET /api/posts/ completed in 0.637s with status 200
+INFO:     127.0.0.1:62456 - "GET /api/posts/ HTTP/1.1" 200 OK
+2026-05-06 10:07:22,604 - app.main - INFO - Request GET /api/posts/ completed in 0.481s with status 200
+INFO:     127.0.0.1:55447 - "GET /api/posts/ HTTP/1.1" 200 OK

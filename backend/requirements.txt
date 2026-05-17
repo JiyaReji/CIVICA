@@ -1,0 +1,67 @@
+# Core Dependencies
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+pydantic==2.5.3
+pydantic-settings==2.1.0
+sqlalchemy==2.0.25
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.1.2
+python-dotenv==1.0.0
+
+# Existing ML/AI
+ultralytics==8.1.0
+torch==2.1.2
+torchvision==0.16.2
+pillow==10.2.0
+numpy==1.24.3
+opencv-python==4.9.0.80
+
+# Voice Processing (NEW)
+openai-whisper==20231117
+langdetect==1.0.9
+spacy==3.7.2
+transformers==4.36.2
+librosa==0.10.1
+soundfile==0.12.1
+pydub==0.25.1
+
+# Video Processing (NEW)
+moviepy==1.0.3
+scenedetect[opencv]==0.6.3
+imageio==2.33.1
+imageio-ffmpeg==0.4.9
+
+# AI Image Detection (NEW)
+scikit-image==0.22.0
+exifread==3.0.0
+
+# Maps & Geolocation (NEW)
+googlemaps==4.10.0
+geopy==2.4.1
+
+# Enhanced NLP for Voice (NEW)
+spacy==3.7.2
+# Note: Download spaCy models separately:
+# python -m spacy download en_core_web_sm
+# python -m spacy download xx_ent_wiki_sm  # Multi-language model
+
+# NLP (Existing + Enhanced)
+nltk==3.8.1
+scikit-learn==1.4.0
+
+# Async Processing (Optional)
+celery==5.3.6
+redis==5.0.1
+
+# HTTP & Requests
+requests==2.31.0
+httpx==0.26.0
+
+# Utilities
+python-magic==0.4.27
+tqdm==4.66.1
+
+# Google Generative AI (Gemini)
+google-generativeai==0.8.3
